@@ -36,8 +36,10 @@ ENV PATH=/root/.local/bin:$PATH \
 # Copy application code
 COPY src/ ./src/
 COPY api/ ./api/
-COPY data/ ./data/
-COPY mlruns/ ./mlruns/
+# COPY data/ ./data/
+# COPY mlruns/ ./mlruns/\
+RUN mkdir -p /app/mlruns/artifacts
+RUN mkdir -p /app/data
 
 # Create necessary directories
 RUN mkdir -p /app/mlruns/artifacts /app/data
